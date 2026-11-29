@@ -75,7 +75,7 @@ mkdirSync(out, { recursive: true });
 const evidence = Model.evidence(board.core);
 writeFileSync(join(out, 'board.json'), `${JSON.stringify({
   model: Model.MODEL.version, as_of: snapshot.as_of, assumptions: board.opts, groups: board.groups,
-  evidence: { value_terms: evidence.value, odds_terms: evidence.odds, range_coverage: evidence.coverage, traded_n: evidence.traded_n, base_rate: evidence.base_rate },
+  evidence: { value_terms: evidence.value, odds_terms: evidence.odds, range_coverage: evidence.coverage, range_coverage_80: evidence.coverage80, top10_stable: board.top10_stable, traded_n: evidence.traded_n, base_rate: evidence.base_rate },
   rows,
 })}\n`);
 const data = {
