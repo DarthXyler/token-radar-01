@@ -84,6 +84,11 @@ main { padding: var(--s2) var(--s5) var(--s5); }
 .tiers button[aria-selected="true"] { border-color: var(--amber); color: var(--amber); background: var(--amber-soft); }
 .tiers .t-Farm b { color: var(--teal); }
 .tiers .t-Farm-from b { color: var(--amber); }
+.switch { display: flex; margin-right: var(--s3); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.tiers .switch button { border: 0; border-radius: 0; padding: 4px 14px; }
+.tiers .switch button + button { border-left: 1px solid var(--line); }
+.tiers .switch [aria-selected="true"] { background: var(--teal-soft); color: var(--teal); }
+.vnote { color: var(--ink-2); font-size: 13.5px; }
 .count { margin-left: auto; color: var(--ink-2); font-size: 13.5px; }
 .filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--s2); }
 .filters label { display: flex; flex-direction: column; gap: 2px; }
@@ -104,7 +109,7 @@ th { position: sticky; top: 0; background: var(--panel-2); z-index: 1; cursor: p
 .mini th, .steps th, .evp th { position: static; cursor: default; }
 th .arrow { color: var(--amber); margin-left: 3px; }
 th.r, td.r { text-align: right; }
-.board tbody tr { cursor: pointer; }
+.board tr[data-slug] { cursor: pointer; }
 .board tbody tr:hover { background: #1b2436; }
 tbody tr:focus { outline: 1px solid var(--amber); outline-offset: -1px; }
 td.rank { color: var(--muted); width: 36px; }
@@ -160,13 +165,6 @@ tr.sum td { color: var(--amber); font-weight: 600; border-top: 1px solid var(--l
 .card { padding: var(--s3) var(--s4); }
 .card h2 { font-size: 16px; margin-bottom: var(--s1); }
 .card > p { color: var(--ink-2); margin: 0 0 var(--s2); font-size: 13.5px; }
-.scatter { width: 100%; max-height: 330px; }
-.scatter circle { fill: var(--teal); fill-opacity: 0.6; }
-.scatter .grid { stroke: var(--line); }
-.scatter .diag { stroke: var(--amber); stroke-dasharray: 5 4; }
-.scatter text { fill: var(--ink-2); font: 13px var(--sans); text-anchor: middle; }
-.scatter text.ya { text-anchor: end; }
 .fees { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px var(--s4); font-size: 13px; }
 .fees span { display: flex; justify-content: space-between; border-bottom: 1px dotted var(--line); padding: 2px 0; }
 .foot { padding: var(--s3) var(--s5); color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
-.evp.sel { display: block; margin: 0 0 var(--s2); background: var(--bg); }

@@ -354,6 +354,15 @@ function rankSpread(cells) {
     c[0].rank_p10 = Math.round(quantile(r, 0.1)); c[0].rank_p90 = Math.round(quantile(r, 0.9)); c[0].top10 = share(r, 10); c[0].top25 = share(r, 25); });
   return r4(stable / n);
 }
+// Why a set-aside protocol is not ranked, tested in groupOf's order.
+function asideWhy(core, f) {
+  var p = f.p, g = core.groups[core.F.indexOf(f)];
+  if (g === 'token_no_cap') return 'records a token (' + (p.symbol || p.gecko_id) + ') but no market cap';
+  if (g === 'cap_no_token') return 'market cap but no token record';
+  if (PRODUCT_CATEGORIES.indexOf(p.category) >= 0) return 'a ' + p.category + ' listing: a product, not a pre-token protocol';
+  if (VERSIONED.test(p.name)) return 'a version (' + p.name.match(VERSIONED)[1] + ') of another listing';
+  return WRAPPED_WORD.test(p.name) ? 'wrapped or staked by name' : 'shares its name with an exchange (CEX) listing';
+}
 // The evidence the page shows.
 function evidence(core) {
   var mult = (e) => r4(Math.exp(e));
@@ -366,5 +375,5 @@ function evidence(core) {
 }
 return { MODEL: MODEL, VALUE_TERMS: VALUE_TERMS, ODDS_TERMS: ODDS_TERMS, TERM_LABEL: TERM_LABEL, FAMILY_NAMES: FAMILY_NAMES, EARNING: EARNING, CHAIN_FEE_USD: CHAIN_FEE_USD,
   median: median, ageDays: ageDays, familyOf: familyOf, fitCore: fitCore, launchParts: launchParts, shareAt: shareAt, tokenOdds: tokenOdds, farmPlan: farmPlan,
-  stepText: stepText, buildBoard: buildBoard, evidence: evidence, usdText: usdText };
+  stepText: stepText, asideWhy: asideWhy, buildBoard: buildBoard, evidence: evidence, usdText: usdText };
 });
